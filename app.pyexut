@@ -1,0 +1,31 @@
+import requests
+
+API_KEY = "TU_API_KEY_AQUI"
+
+def preguntar(mensaje):
+    url = "https://api.openai.com/v1/chat/completions"
+
+    headers = {
+        "Authorization": f"Bearer {API_KEY}",
+        "Content-Type": "application/json"
+    }
+
+    data = {
+        "model": "gpt-4o-mini",
+        "messages": [
+            {"role": "user", "content": mensaje}
+        ]
+    }
+
+    r = requests.post(url, headers
+=headers, json=data)
+
+    if r.status_code != 200:
+        print("❌ Error:", r.text)
+        return "Error en conexión"
+
+    return r.json()["choices"][0]["message"]["content"]
+
+while True:
+    texto = input("Tú: ")
+    print("IA:", preguntar(texto))
